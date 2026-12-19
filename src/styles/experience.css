@@ -1,0 +1,167 @@
+.experience-entry {
+  display: grid;
+  grid-template-columns: 226px minmax(0, 1fr);
+  gap: 42px;
+}
+
+.experience-dates {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  padding-top: 2px;
+  max-width: 21ch;
+}
+
+.experience-body {
+  position: relative;
+  border-left: 1px solid var(--line);
+  padding-left: 32px;
+  padding-bottom: 42px;
+}
+
+.experience-entry:last-child .experience-body {
+  padding-bottom: 0;
+}
+
+.experience-body::before {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  left: -5px;
+  top: 9px;
+}
+
+.job-role {
+  color: var(--green);
+  font-weight: 650;
+  margin-top: 4px;
+}
+
+.job-context {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 5px 0 17px;
+}
+
+.experience-body > p:not(.job-role) {
+  color: var(--muted);
+}
+
+.job-details {
+  margin: 14px 0 20px;
+  padding-left: 20px;
+  color: var(--muted);
+}
+
+.job-details li {
+  padding-left: 3px;
+  margin-top: 7px;
+}
+
+.job-details li::marker {
+  color: var(--green);
+}
+
+/* Career progression */
+.progression {
+  margin-top: 14px;
+}
+
+.progression summary {
+  display: flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  color: var(--green);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.progression summary::-webkit-details-marker {
+  display: none;
+}
+
+.progression summary:hover {
+  color: var(--forest);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.progression summary svg {
+  flex: none;
+}
+
+.progression[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.progression ol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px 24px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.progression strong {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.progression span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 68.75em) {
+  .experience-entry {
+    grid-template-columns: 195px minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (max-width: 40em) {
+  .experience-entry {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .experience-dates {
+    max-width: none;
+    padding-left: 24px;
+    font-size: 0.76rem;
+  }
+
+  .experience-body {
+    padding-left: 24px;
+    padding-bottom: 34px;
+    margin-left: 4px;
+  }
+
+  .experience-body h3 {
+    font-size: 1.12rem;
+  }
+
+  .experience-body > p, .job-details {
+    font-size: 0.9rem;
+  }
+
+  .experience-body .job-context {
+    font-size: 0.76rem;
+  }
+
+  .progression ol {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}

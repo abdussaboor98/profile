@@ -1,0 +1,145 @@
+.skip-link {
+  position: fixed;
+  z-index: 20;
+  top: 12px;
+  left: 20px;
+  padding: 12px 20px;
+  background: var(--forest);
+  color: white;
+  transform: translateY(-180%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  color: white;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height);
+  gap: 16px;
+}
+
+.site-logo {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+}
+
+.site-logo::before {
+  content: '';
+  display: block;
+  height: 100%;
+  background: currentColor;
+  mask: url('/images/logo.svg') center / contain no-repeat;
+}
+
+@media (forced-colors: active) {
+  .site-logo::before {
+    forced-color-adjust: none;
+    background: LinkText;
+  }
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.navigation a {
+  padding-block: 12px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.navigation a:hover, .navigation a[aria-current] {
+  color: var(--green);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+@media (max-width: 68.75em) {
+  .navigation {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 56.25em) {
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 10px;
+    border: 1px solid var(--control-line);
+    background: var(--paper);
+    border-radius: 6px;
+    padding: 9px 12px;
+    color: var(--green);
+    font-size: 0.84rem;
+    min-height: 44px;
+  }
+
+  .menu-toggle:hover {
+    background: var(--sage);
+  }
+
+  .navigation {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 12px 32px 22px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    max-height: calc(100dvh - 100%);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .navigation.is-open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .navigation a {
+    flex-shrink: 0;
+    padding: 10px 0;
+    font-size: 0.95rem;
+  }
+}
+
+@media (min-width: 30em) and (max-width: 56.25em) and (max-height: 25em) {
+  .navigation.is-open {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 24px;
+  }
+}
+
+@media (max-width: 40em) {
+  .navigation {
+    padding-inline: 20px;
+  }
+}
