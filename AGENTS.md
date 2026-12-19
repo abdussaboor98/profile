@@ -6,9 +6,11 @@ Read [PROFILE.md](PROFILE.md) before changing biography, experience, education, 
 
 ## Project Structure & Module Organization
 
-React and Vite build the single homepage from `app/index.html`. Components live in `app/App.jsx`, public copy and project data in `app/portfolio.js`, and styles in `app/styles.css`. Public assets belong in `public/`. `scripts/redirects.mjs` generates compatibility redirects for the three former project pages.
+The root `index.html` loads `src/main.jsx`. Keep the page outline and former section bookmarks in `src/App.jsx`, the section layouts in `src/sections/`, and shared or interactive components in `src/components/`. Public copy and project data live in `src/portfolio.js`. Styles start at `src/styles/index.css`. Keep responsive rules with the matching section.
 
-`build/` is generated output. The root `index.html` and tracked `dist/` are retained legacy assets, not the current application or disposable build output. Locally ignored `references/` holds private source material and may be absent in other checkouts. Never copy PDFs into public output.
+Only approved public assets belong in `public/`. Keep provenance in `assets/provenance/` and the deferred portrait in `assets/archived/`. Locally ignored `references/` holds private source material and may be absent in other checkouts. Never copy PDFs into public output.
+
+`build/` is generated output. `scripts/redirects.mjs` generates static redirects for the three former project pages. `tests/check-build.mjs` runs the build and browser checks. The original fullPage.js source and vendor files remain in Git at `61a1f9b`.
 
 ## Build, Test, and Development Commands
 
@@ -20,13 +22,13 @@ Use Node.js 22.19+ and `npm ci` to install the locked dependencies.
 - `npm test` — validate built routes, links, content boundaries, and assets after building.
 - `git diff --check` — inspect whitespace before submission.
 
-Run `npx playwright install firefox` once before browser tests, or supply `BROWSER_EXECUTABLE_PATH` for an existing compatible Firefox. No deployment hook, backend, linter, or coverage threshold is configured. The legacy Live Sass Compiler settings do not apply to the new CSS.
+Run `npx playwright install firefox` once before browser tests, or supply `BROWSER_EXECUTABLE_PATH` for an existing compatible Firefox. No deployment hook, backend, linter, or coverage threshold is configured.
 
 ## Style and Validation
 
 Use four spaces for JSX/JavaScript and two for CSS. Preserve surrounding conventions. Keep project introductions to 25–45 words with four to six supported technology/skill tags. Use accessible semantic HTML, visible focus, normal scrolling, and reduced-motion support. Use React for rendering and minimal browser behavior; do not add a client router or backend.
 
-Check desktop/mobile layouts, keyboard navigation, image loading, console errors, and content accuracy for UI changes. Keep unrelated edits and vendored legacy libraries intact.
+Check desktop/mobile layouts, keyboard navigation, image loading, console errors, and content accuracy for UI changes. Keep unrelated edits and third-party licenses intact.
 
 ## Commits & Pull Requests
 

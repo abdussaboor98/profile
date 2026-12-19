@@ -1,49 +1,67 @@
 # Abdus Saboor — Portfolio
 
-A personal React portfolio with a forest-green and sage palette, concise project entries, and self-hosted Manrope.
+A single React homepage built with Vite and plain CSS. Start with [src/App.jsx](src/App.jsx) to see the sections in page order. Edit [src/portfolio.js](src/portfolio.js) to update the content.
 
 ## Run locally
 
-Use Node.js **22.19 or newer** (`nvm use` selects Node 22).
+Use Node.js 22.19 or newer. If you use nvm, run `nvm use` to select Node 22.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open http://localhost:4321. Development and preview bind to loopback by default.
+Open [the local site](http://127.0.0.1:4321/). Development and production preview share port 4321, so stop one before starting the other.
+
+## Where to make changes
+
+| Task | File or folder |
+| --- | --- |
+| Update biography, roles, projects, education, links or gallery captions | [src/portfolio.js](src/portfolio.js) |
+| Change section order or support an older bookmark | [src/App.jsx](src/App.jsx) |
+| Edit About, Experience, Projects, Education or Contact | [src/sections/](src/sections/) |
+| Change the header, footer, screenshot viewer, portrait, tags or arrows | [src/components/](src/components/) |
+| Change colors, typography or shared spacing | [src/styles/base.css](src/styles/base.css) |
+| Adjust one section and its responsive rules | The matching file in [src/styles/](src/styles/), imported by [index.css](src/styles/index.css) |
+| Update metadata, icons or the email fallback | [index.html](index.html) and [public/](public/) |
+| Review the React entry point or the build configuration | [src/main.jsx](src/main.jsx) and [vite.config.js](vite.config.js) |
+| Maintain old project URLs | [scripts/redirects.mjs](scripts/redirects.mjs) |
+| Check published files, content, interactions and layouts | [tests/](tests/), starting with [check-build.mjs](tests/check-build.mjs) |
+
+### Content and images
+
+Check [PROFILE.md](PROFILE.md) for confirmed facts, [PRODUCT.md](PRODUCT.md) for scope and [DESIGN.md](DESIGN.md) for appearance. Keep project IDs stable because they form public URLs. The `group` field places a project in research or software, and `featured` makes a project span the grid. Use a 25–45 word summary, four to six supported tags and accurate status and contribution wording.
+
+Vite copies everything in `public/` into the build. Put approved images in `public/images/` and their matching provenance records in `assets/provenance/`. Keep research documents, source screenshots and the résumé in the ignored `references/` folder. The site works without this folder.
+
+The previous portrait and its provenance remain in `assets/archived/`. Leave `profile.portrait` set to `null` until a replacement is approved. Then add the new image and provenance as described above and set the URL, for example `/images/portrait.webp`.
+
+The AS logo and browser icons come from the original portfolio. The five Jisr images come from owner-supplied screenshots. [Bootstrap Icons](https://github.com/twbs/icons/tree/v1.13.1) and self-hosted Manrope retain their [icon](public/icons/LICENSE.txt) and [font](public/manrope-LICENSE.txt) licenses.
+
+## Build and verify
+
+Install Firefox once with `npx playwright install firefox` or set `BROWSER_EXECUTABLE_PATH` to a Playwright-compatible Firefox.
 
 ```sh
 npm run build
-npx playwright install firefox
 npm test
+git diff --check
 npm run preview
 ```
 
-`build/` is the static deployment artifact. No deployment is configured. Only deploy `build/`, never the repository root, which holds private references and retained legacy files.
+The tests serve `build/` on a temporary loopback port. They cover all eleven projects, content and asset boundaries, keyboard navigation, the career timeline, gallery, redirects, reduced motion and layouts from 320 to 1440 pixels. Run `CAPTURE_REVIEW=1 npm test` for desktop and mobile screenshots in the ignored `.impeccable/review/` folder.
 
-## Update content
+**Publish only `build/`.** It contains the static site and three redirect pages. There is no deployment hook, backend or client router. The homepage uses JavaScript and provides an email link when scripting is disabled.
 
-- `app/portfolio.js`: biography, experience, education, contacts, and all eleven projects. Projects contain `id`, `group`, `title`, `summary`, `tags`, `status`, and optional `contribution`/`links`.
-- `app/App.jsx`: shared components and homepage sections. `app/styles.css`: visual system and responsive styles.
-- `public/images/logo.svg` is the original AS mark from `dist/img/logo.svg`. The header displays it in green. The Jisr gallery uses the five `public/images/jisr-*.webp` files and the `screenshots` entries in `app/portfolio.js`.
-- The contact links use local [Bootstrap Icons](https://github.com/twbs/icons/tree/v1.13.1) SVGs. The MIT license is in `public/icons/LICENSE.txt`.
-- `profile.portrait` is currently `null`. The previous photo and its provenance are archived in `assets/archived/`, outside the Vite public directory. To enable a new portrait, put the approved image and its provenance sidecar in `public/images/` and set `profile.portrait` to its URL, such as `/images/portrait.webp`.
+## Existing links and history
 
-Consult PROFILE.md before changing facts and DESIGN.md before changing appearance. Keep summaries to 25–45 words and tags to four to six supported technologies/skills. Do not infer a personal contribution from a project's methods. Preserve TACIT's publication in the ICCAI 2026 proceedings and the limited role on circuit sizing.
+The build redirects `/projects/tacit/`, `/projects/tinyml/` and `/projects/sign-language/` to their respective `/#project-…` anchors. The homepage also handles bookmarks from the original fullPage.js site.
 
-## Routes and build
+| Original bookmark | Current section |
+| --- | --- |
+| `#about`, `#contact` | Unchanged |
+| `#journey`, `#skills`, `#highlights` | `#experience` |
+| `#projects` | `#software`, which contains all four original projects |
+| `#academics` | `#education` |
 
-Vite uses `app/index.html`, not the retained root `index.html`. Output remains `build/`; tracked `dist/` is legacy material. The post-build script generates static redirects from `/projects/tacit/`, `/projects/tinyml/`, and `/projects/sign-language/` to corresponding `/#project-*` anchors. No client router or server rewrites are needed. The React page requires JavaScript; its fallback supplies a working contact email.
-
-## Verification
-
-`npm test` serves only `build/` on a temporary loopback server. It checks all projects, content boundaries, the AS logo, the configured portrait state, local assets, old URLs and their scroll positions, keyboard focus, menu behavior, and reduced motion in headless Firefox. Layout checks cover widths from 320 to 1440 pixels, the landscape menu, navigation on tall screens, and 200% text size. The test closes the server and browser afterward. An existing compatible Playwright Firefox can be supplied using `BROWSER_EXECUTABLE_PATH`.
-
-Set `CAPTURE_REVIEW=1` to capture desktop/mobile screenshots under `.impeccable/review/` (ignored by Git). The production tests and screenshots validate the implementation, not scientific results. Run `git diff --check` before submission.
-
-## Boundaries and assets
-
-Link to the published TACIT paper on ACM Digital Library. Keep PDFs, résumé, university email, and unfinished audio demos off the site. Thesis copy stays broad; deployment is separate.
-
-The portrait originates from owner-supplied `dist/img/abdussaboor.jpg`. The five Jisr images come from owner-supplied screenshots in `references/arsl_app/`. Their WebP derivatives have provenance sidecars. No generated imagery was introduced. Manrope is self-hosted through Fontsource, with its license retained. The old source and vendored legacy libraries are unchanged.
+The previous homepage and its vendored libraries are preserved in Git at `61a1f9b`. Use `git show 61a1f9b:index.html` to inspect the original page or `git ls-tree -r --name-only 61a1f9b dist/` to find its assets.

@@ -1,0 +1,141 @@
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.project-panel {
+  padding: 29px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+}
+
+.project-summary {
+  max-width: 68ch;
+  color: var(--muted);
+  margin-top: 14px;
+  font-size: 0.94rem;
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+.project-footer {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.project-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-top: auto;
+  padding-top: 22px;
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  align-items: center;
+}
+
+.project-status {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+.project-status span {
+  display: block;
+}
+
+.project-meta > .project-status {
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Featured project */
+.featured {
+  grid-column: 1 / -1;
+}
+
+.featured h3 {
+  font-size: 1.5rem;
+}
+
+.featured .project-status {
+  margin-top: 5px;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.featured .project-status span {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.featured .project-meta {
+  padding-top: 10px;
+}
+
+@media (width > 56.25em) {
+  .featured {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .featured h3 {
+    text-wrap: wrap;
+  }
+
+  .featured .tags {
+    margin-top: 0;
+  }
+
+  .featured .project-status span {
+    display: inline;
+  }
+
+  .featured .project-status span::before {
+    content: ' · ';
+  }
+}
+
+@media (max-width: 56.25em) {
+  .project-panel {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 40em) {
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .project-panel {
+    padding: 23px;
+  }
+
+  .project-panel h3 {
+    font-size: 1.15rem;
+  }
+
+  .featured h3 {
+    font-size: 1.25rem;
+  }
+
+  .project-summary {
+    font-size: 0.9rem;
+  }
+}

@@ -6,7 +6,7 @@ Profile reviewed on 2 October 2026. TACIT publication and portfolio positioning 
 
 - **Owner-confirmed:** information supplied in the portfolio planning conversation on 2 October 2026. Explicit corrections override older sources.
 - **LinkedIn screenshots:** [experience](<references/linkedin/Screenshot 2026-10-02 194312.png>) and [education](<references/linkedin/Screenshot 2026-10-02 194351.png>); these are snapshots, not a live LinkedIn verification.
-- **Existing website:** [index.html](index.html), captured before redesign. Historical statements below are transcribed or paraphrased, with spelling normalized.
+- The original website is preserved in Git at `61a1f9b:index.html`. Historical statements below are transcribed or paraphrased, with spelling normalized.
 - **Project evidence:** local PDFs linked below. Summaries describe the supplied documents, not independently reproduced results or verified public releases.
 - `references/` is locally ignored by the existing `.gitignore`; these source links require the local reference collection and may not resolve in another checkout. Keep PDFs local. Future website content should use summaries and approved links, not automatic PDF downloads.
 - Preserve source attribution and uncertainty when updating this record. Do not infer personal ownership of every part of a group project from author order.
@@ -101,7 +101,7 @@ All seven documents name Abdus Saboor as an author. Collaborators are listed as 
 
 ## Historical Website Inventory — Before Redesign
 
-Source: [index.html](index.html), as inspected on 2 October 2026. These are existing website claims, not newly verified current qualifications or publication-ready copy. Preserve them here even if omitted from the redesigned site.
+This inventory records the original homepage inspected on 2 October 2026. Use `git show 61a1f9b:index.html` to view that page. Preserve the historical claims here even if omitted from the redesigned site. They require confirmation before reuse.
 
 ### Identity and Biography
 
@@ -207,9 +207,11 @@ The owner explicitly approved the React implementation plan in this conversation
 - **Selection:** show all seven master's projects and the undergraduate blockchain project; restore TweetApp, Healthcare Records, and Stock Market Charts with their historical training context.
 - **Project presentation:** descriptive title, 25–45-word introduction, four to six evidence-supported technology/skill tags, context/status, and approved links where available. Tags indicate project context, not a new proficiency endorsement; circuit sizing retains its limited-contribution qualification.
 - **Identity:** light green-influenced palette with forest green, pale sage, soft white, and Manrope. Personal career story and the existing portrait; no new personal-interest claims.
-- **Implementation:** React/Vite under app/, data in app/portfolio.js, generated output in build/, legacy root index.html and dist/ retained. Former project URLs redirect to homepage entries. No deployment authorized in this milestone.
+- The October implementation kept React and Vite alongside the original site. Former project URLs redirected to homepage entries. No deployment was authorized in that milestone.
 
 ## Owner updates, 19 December 2026
+
+The owner requested a single React and Vite site. The root `index.html` now loads `src/main.jsx`, with public data in `src/portfolio.js` and generated output in `build/`. The pre-migration site and its `dist/` assets remain in Git at `61a1f9b`.
 
 The homepage should support applications for both engineering and research positions. Show experience in reverse chronological order, starting with the American University of Sharjah teaching assistantship. Keep the portrait hidden pending a new professional photo, position the location below the action buttons, and use the original AS logo.
 

@@ -1,0 +1,38 @@
+.education-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+
+.education-entry {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+
+.education-entry p {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+.education-entry .institution {
+  margin-top: 8px;
+}
+
+.education-entry .education-dates {
+  margin-top: 16px;
+  font-size: 0.83rem;
+}
+
+.education-entry .graduation {
+  color: var(--green);
+  font-size: 0.83rem;
+  font-weight: 650;
+  margin: 3px 0 16px;
+}
+
+@media (max-width: 40em) {
+  .education-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}

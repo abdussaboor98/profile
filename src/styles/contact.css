@@ -1,0 +1,158 @@
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.contact h2 {
+  margin-bottom: 20px;
+}
+
+.contact p {
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+.contact p + p {
+  font-size: 0.85rem;
+  margin-top: 16px;
+}
+
+.contact-links {
+  min-width: 0;
+}
+
+.email-link, .phone-link {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.email-link {
+  gap: 12px;
+  font-size: clamp(1rem, 1.65vw, 1.3rem);
+  font-weight: 700;
+}
+
+.email-link:hover {
+  text-decoration: underline;
+}
+
+.phone-link {
+  font-size: 0.94rem;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 0.9rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.social-links a:hover, .phone-link:hover {
+  text-decoration: underline;
+}
+
+.social-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  background: currentColor;
+  mask: center / contain no-repeat;
+}
+
+@media (forced-colors: active) {
+  .social-icon {
+    forced-color-adjust: none;
+    background: LinkText;
+  }
+}
+
+/* Footer */
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-block: 30px;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.site-footer > span {
+  color: var(--ink);
+  font-weight: 750;
+}
+
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+.site-footer .arrow {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 68.75em) {
+  .contact-layout {
+    gap: 35px;
+  }
+}
+
+@media (max-width: 56.25em) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .email-link {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 40em) {
+  .contact-layout {
+    gap: 28px;
+  }
+
+  .email-link {
+    font-size: clamp(0.93rem, 4.3vw, 1.2rem);
+    gap: 8px;
+  }
+
+  .site-footer {
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    padding-block: 24px;
+  }
+
+  .site-footer p {
+    order: 3;
+    width: 100%;
+  }
+}
