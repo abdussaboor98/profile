@@ -1,4 +1,4 @@
 {
-  "prompt": "Origin: owner-supplied references/arsl_app/stats.png. Jisr app screenshot, lossless WebP at original dimensions. No generative editing.",
-  "createdAt": "2026-12-19T13:49:17Z"
+  "prompt": "Origin: owner-supplied references/arsl_app/stats.png. FFmpeg and a local pixel mask removed the exterior white background, softened the cutout edges and adjusted the connecting arrows between phones to #808080 for both themes. Lossless WebP at the original dimensions. No generative editing.",
+  "createdAt": "2026-12-19T15:08:23.769Z"
 }

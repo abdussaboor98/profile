@@ -1,4 +1,4 @@
 {
-  "prompt": "Origin: owner-supplied references/arsl_app/home_screen.png; Jisr application screenshots approved for portfolio use; resized to 1500px wide and compressed with cwebp quality 82. No generative editing.",
-  "createdAt": "2026-10-02T16:38:15.137Z"
+  "prompt": "Origin: owner-supplied references/arsl_app/home_screen.png. FFmpeg and a local pixel mask removed the exterior white background, softened the cutout edges and adjusted the connecting arrows between phones to #808080 for both themes. Lossless WebP at the original dimensions. No generative editing.",
+  "createdAt": "2026-12-19T15:08:23.769Z"
 }

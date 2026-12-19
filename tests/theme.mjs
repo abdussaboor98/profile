@@ -5,30 +5,85 @@ function toggle(page, pressed) {
     return page.getByRole('button', { name: 'Dark mode', exact: true, pressed });
 }
 
-async function checkPalette(page, mode) {
-    const dark = mode === 'dark';
+const palettes = {
+    light: { paper: '#fafcf9', background: 'rgb(250, 252, 249)', sage: '#eff5ec' },
+    dark: { paper: '#181818', background: 'rgb(24, 24, 24)', sage: '#202020' },
+    green: { paper: '#111915', background: 'rgb(17, 25, 21)', sage: '#1a251e' },
+};
+
+async function checkPalette(page, palette) {
+    const mode = palette === 'light' ? 'light' : 'dark';
+    const { paper, background, sage } = palettes[palette];
     const root = page.locator('html');
     assert.equal(await root.getAttribute('data-theme'), mode);
+    assert.equal(await root.getAttribute('data-palette'), palette === 'green' ? 'green' : null);
     assert.equal(await root.evaluate(el => getComputedStyle(el).colorScheme), mode);
-    const paper = await root.evaluate(el => getComputedStyle(el).backgroundColor);
-    assert.equal(paper, dark ? 'rgb(17, 25, 21)' : 'rgb(250, 252, 249)');
+    assert.equal(await root.evaluate(el => getComputedStyle(el).backgroundColor), background);
+    assert.equal(await root.evaluate(el => getComputedStyle(el).getPropertyValue('--sage').trim()), sage);
     const meta = await page.locator('meta[name="theme-color"]').getAttribute('content');
-    assert.equal(meta.toLowerCase(), dark ? '#111915' : '#fafcf9');
+    assert.equal(meta.toLowerCase(), paper);
 }
 
-async function checkMode(page, mode) {
-    await toggle(page, mode === 'dark').waitFor({ timeout: 3000 });
-    await checkPalette(page, mode);
+async function checkMode(page, palette) {
+    await toggle(page, palette !== 'light').waitFor({ timeout: 3000 });
+    await checkPalette(page, palette);
+}
+
+async function holdToggle(page, expected) {
+    await toggle(page).hover();
+    await page.mouse.down();
+    await page.clock.fastForward(1000);
+    await page.mouse.up();
+    await checkMode(page, expected);
+}
+
+async function checkGalleryLayer(page, palette) {
+    const dialog = page.locator('dialog.screenshot-gallery');
+    const pageFilter = () => page.locator('#root').evaluate(el => getComputedStyle(el).filter);
+    await page.locator('.gallery-trigger').click();
+    await dialog.waitFor();
+    assert.match(await pageFilter(), /^blur\([1-9]/);
+    const shadow = await dialog.evaluate(el => getComputedStyle(el).boxShadow);
+    const color = palette === 'light' ? 'rgba(0, 0, 0,' : 'rgba(255, 255, 255,';
+    assert(shadow.includes(color), `Unexpected gallery shadow in ${palette} mode`);
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({ state: 'hidden' });
+    assert.equal(await pageFilter(), 'none');
+}
+
+async function checkComparison(page) {
+    // Leaving the button before the hold completes cancels the gesture.
+    await toggle(page).hover();
+    await page.mouse.down();
+    await page.mouse.move(1, 1);
+    await page.clock.fastForward(1000);
+    await page.mouse.up();
+    await checkMode(page, 'dark');
+
+    await holdToggle(page, 'green');
+    await checkGalleryLayer(page, 'green');
+    await toggle(page).focus();
+    await page.keyboard.down('Space');
+    await page.clock.fastForward(1000);
+    await page.keyboard.up('Space');
+    await checkMode(page, 'dark');
+    assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0, 'Comparison stays in memory');
 }
 
 export async function checkTheme(page) {
     await page.goto('about:blank');
+    await page.clock.install();
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.emulateMedia({ colorScheme: 'dark' });
     await page.goto('/');
     await checkMode(page, 'dark');
+    await checkGalleryLayer(page, 'dark');
+    await checkComparison(page);
+    await holdToggle(page, 'green');
     await page.emulateMedia({ colorScheme: 'light' });
     await checkMode(page, 'light');
+    await checkGalleryLayer(page, 'light');
+    await holdToggle(page, 'light');
     const preference = () => page.evaluate(() => localStorage.getItem('portfolio-theme'));
     assert.equal(await preference(), null, 'System changes should not save a preference');
 
@@ -40,6 +95,7 @@ export async function checkTheme(page) {
     assert(await toggle(page).evaluate(el => el.matches(':focus-visible')), 'Tab from Contact focuses the toggle');
     await page.keyboard.press('Space');
     await checkMode(page, 'dark');
+    await holdToggle(page, 'green');
     assert.equal(await preference(), 'dark');
 
     // The saved theme must already be visible before React starts.
@@ -63,6 +119,8 @@ export async function checkTheme(page) {
     assert(x + width <= menu.x, 'Compact toggle precedes Menu');
     assert.equal(await toggle(other).evaluate(el => getComputedStyle(el).borderWidth), '0px');
     assert(width >= 44 && height >= 44, 'Theme toggle should be touch accessible');
+    await holdToggle(other, 'green');
+    await checkMode(page, 'dark');
     await toggle(other).click();
     await checkMode(other, 'light');
     await checkMode(page, 'light');

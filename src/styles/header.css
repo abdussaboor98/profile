@@ -81,6 +81,9 @@
   border-radius: 6px;
   background: transparent;
   color: var(--green);
+  -webkit-touch-callout: none;
+  user-select: none;
+  touch-action: manipulation;
 }
 
 .theme-toggle:hover {
