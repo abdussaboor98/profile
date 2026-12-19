@@ -6,15 +6,18 @@ export const navigation = [
 
 export const profile = {
     name: 'Abdus Saboor',
-    introduction: 'I’m a software engineer completing an M.S. in Machine Learning at the American University of Sharjah. After building enterprise software at Cognizant, I’m bringing that engineering foundation to applied ML research and working systems.',
+    portrait: null,
+    industry: 'I spent over four years at Cognizant, advancing from trainee to Senior Software Engineer. I built Java services that processed millions of records for a US retailer.',
+    research: 'At the American University of Sharjah, I coauthored a paper on removing background music from audio. My thesis focuses on securing federated learning.',
     location: 'Based in the UAE',
-    availability: 'Open to full-time ML / AI roles after Fall 2026, in the UAE or remotely.',
-    email: 'abdussaboor@gaffari.com',
+    availability: 'Available full-time after Fall 2026',
+    interests: 'I’m interested in software engineering, ML engineering, and applied research roles in the UAE or remotely.',
+    emails: ['abdussaboor@gaffari.com', 'gaffari98@gmail.com'],
     phone: '+971 529178807',
     links: [
-        { label: 'LinkedIn', href: 'https://www.linkedin.com/in/gaffari98/' },
-        { label: 'GitHub', href: 'https://github.com/abdussaboor98' },
-        { label: 'X', href: 'https://x.com/abdussaboor98' },
+        { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/gaffari98/' },
+        { label: 'GitHub', icon: 'github', href: 'https://github.com/abdussaboor98' },
+        { label: 'X', icon: 'twitter-x', href: 'https://x.com/abdussaboor98' },
     ],
 };
 
@@ -22,17 +25,17 @@ export const experience = [
     {
         organization: 'American University of Sharjah', role: 'Graduate Teaching Assistant',
         dates: 'Spring 2025 · Fall 2025 · Spring 2026', context: 'Sharjah, UAE · Completed',
-        summary: 'Supported students through labs and grading for Programming in C Lab and Digital Systems Lab.',
+        summary: 'I guided students through exercises and graded their work in Programming in C Lab and Digital Systems Lab.',
         tags: ['C programming', 'Digital systems', 'Lab instruction'],
     },
     {
         organization: 'Cognizant', role: 'Full-stack developer',
-        dates: 'December 2019–July 2024', context: 'Hyderabad / Chennai, India · Final role: Senior Software Engineer',
-        summary: 'Modernized merchandising data systems for a US retail chain, supporting item, store, and vendor information across large-scale operations.',
+        dates: 'December 2019–July 2024', context: 'Chennai and Hyderabad, India · Senior Software Engineer, April–July 2024',
+        summary: 'I helped modernize a US retailer’s merchandising systems.',
         details: [
-            'Built Spring Boot services, Spring Batch pipelines, and Kafka-based microservices to process millions of records within SLA constraints.',
-            'Developed reusable frameworks, shared libraries, and automation utilities adopted across projects.',
-            'Worked across design, implementation, testing, code reviews, and production issue resolution.',
+            'Built services and batch jobs with Spring Boot, Spring Batch, and Kafka to process millions of records under service-level agreements.',
+            'Developed reusable libraries and automation tools.',
+            'Reviewed code, tested changes, and resolved production issues.',
         ],
         progression: [
             ['Programmer Analyst Trainee', 'Dec 2019–Dec 2020'],
@@ -50,73 +53,105 @@ export const experience = [
 
 export const projects = [
     {
-        id: 'tacit', group: 'research', title: 'TACIT — Background music removal',
-        summary: 'A two-stream audio model that removes background music while preserving speech and environmental sounds. Our team combined temporal convolution and attention-based modeling to explore more selective audio separation.',
+        id: 'tacit', group: 'research', title: 'TACIT: TCN and Conformer Integrated Two-Stream Model for Background Music Removal',
+        summary: 'We combined a temporal convolutional network and a Conformer to suppress background music while preserving speech and environmental sounds. We evaluated the model on a custom dataset of audio mixtures.',
         tags: ['TCN', 'Conformer', 'Audio separation', 'Model evaluation'],
-        status: 'Accepted at ICCAI 2026 · Awaiting publication',
-        contribution: 'Main coauthor · Collaborative research',
-        links: [{ label: 'View code', href: 'https://github.com/abdussaboor98/tacit_bg_music_removal' }],
+        status: 'Published in the ICCAI 2026 proceedings',
+        contribution: 'Main coauthor',
+        links: [
+            { label: 'View paper', href: 'https://dl.acm.org/doi/10.1145/3821244.3821336' },
+            { label: 'View code', href: 'https://github.com/abdussaboor98/tacit_bg_music_removal' },
+        ],
     },
     {
-        id: 'tinyml', group: 'research', title: 'TinyML — Target-speaker keyword spotting',
-        summary: 'Recognizing whether an enrolled speaker said “yes,” even when another voice overlaps. Our team explored local microphone processing and inference on an Arduino under tight memory and latency constraints.',
+        id: 'tinyml', group: 'research', title: 'Target-Speaker Keyword Spotting Under Overlapping Speech for TinyML Devices: Milestone #4 Report',
+        summary: 'We studied how to detect an enrolled speaker saying “yes” while someone else was talking. The Arduino Nano 33 BLE Sense had to process the audio locally within tight memory and latency limits.',
         tags: ['TinyML', 'Arduino', 'Keyword spotting', 'Speaker conditioning', 'Embedded inference'],
         status: 'Academic team project · Unpublished', contribution: 'Main coauthor',
     },
     {
-        id: 'sign-language', group: 'research', title: 'Jisr — Arabic sign-language recognition',
-        summary: 'An Android application that recognizes isolated Arabic signs using skeletal landmarks and a temporal model. Our team connected gesture recognition with on-device inference and an interface for recording or uploading signs.',
-        tags: ['MediaPipe', 'TCN', 'TFLite', 'Flutter / Kotlin', 'Mobile inference'],
+        id: 'sign-language', group: 'research', title: 'Joint-based Isolated Sign Language Recognition using a TCN for ArSL with Mobile Deployment',
+        summary: 'Jisr uses skeletal landmarks to recognize individual signs in Arabic Sign Language. We tested the model on signers excluded from training and quantized it for mobile use.',
+        tags: ['MediaPipe', 'TCN', 'Data augmentation', 'Quantization', 'Mobile inference'],
         status: 'Academic team project · Unpublished', contribution: 'Main coauthor',
-        links: [{ label: 'View app screens', href: '/images/jisr-home.webp' }],
+        screenshots: [
+            {
+                src: '/images/jisr-home.webp', title: 'Jisr home screen',
+                alt: 'Arrows connect the Jisr home screen to the video picker and camera.',
+                caption: 'Record a sign with the camera or choose a video from the phone’s gallery.',
+            },
+            {
+                src: '/images/jisr-record.webp', title: 'Prediction confidence',
+                alt: 'The results screen ranks “University” above “Please” and the other signs.',
+                caption: 'Jisr ranks “University” first in this example. The chart compares confidence scores for all ten signs.',
+            },
+            {
+                src: '/images/jisr-upload.webp', title: 'Video processing',
+                alt: 'The video picker, processing checklist, and timing breakdown for a prediction of “Hi”.',
+                caption: 'The timing breakdown shows how long Jisr took to decode the clip, extract landmarks, and predict the sign.',
+            },
+            {
+                src: '/images/jisr-glossary.webp', title: 'Bilingual glossary',
+                alt: 'English and Arabic entries for “Hi” and “Please” alongside a video of the greeting.',
+                caption: 'Look up a sign in English or Arabic and play a short video to see how to perform it.',
+            },
+            {
+                src: '/images/jisr-stats.webp', title: 'Prediction history',
+                alt: 'A summary of four predictions with processing times and feedback for individual clips.',
+                caption: 'This example session covers four predictions. The history shows processing time and user feedback for each clip.',
+            },
+        ],
     },
     {
-        id: 'fog-computing', group: 'research', title: 'Collaborative fault tolerance',
-        summary: 'A simulation study of container migration between independently managed fog-computing nodes. Our team combined gossip, reverse auctions, and trust scoring to explore how nodes could cooperate during faults.',
+        id: 'fog-computing', group: 'research', title: 'Collaborative Fault Tolerance in Fog Computing Using Reverse Auction and Gossip Mechanism',
+        summary: 'We simulated container migration between independently managed fog nodes. Assuming perfect fault prediction, we used gossip protocols, reverse auctions, and trust scores to decide where to move each container.',
         tags: ['iFogSim2', 'Fog computing', 'Gossip protocols', 'Reverse auctions', 'Simulation'],
         status: 'Academic team project · Unpublished', contribution: 'Main coauthor',
     },
     {
-        id: 'insurance-fraud', group: 'research', title: 'Insurance fraud detection',
-        summary: 'Investigating synthetic data for imbalanced automobile insurance fraud classification. Our team evaluated TVAE-generated samples with XGBoost and Random Forest, comparing this approach with conventional resampling methods.',
+        id: 'insurance-fraud', group: 'research', title: 'Novel Approach to deal with Data Imbalance in Automobile Insurance Fraud Data',
+        summary: 'To address class imbalance in auto insurance claims, we generated synthetic samples with TVAE. We compared this approach with SMOTE and ADASYN using XGBoost and Random Forest classifiers.',
         tags: ['TVAE', 'XGBoost', 'Random Forest', 'Synthetic data', 'Class balancing'],
         status: 'Academic team project · Unpublished', contribution: 'Main coauthor',
     },
     {
-        id: 'flight-delay', group: 'research', title: 'Flight departure delay prediction',
-        summary: 'A machine learning study of on-time and delayed departures at Dubai Airport. Our team combined flight, weather, and airport activity data, then explored preprocessing, class balancing, and model tuning.',
+        id: 'flight-delay', group: 'research', title: 'Optimizing Flight Departure Delay Predictions at Dubai Airport Using Machine Learning Techniques',
+        summary: 'We combined flight records with weather and airport activity data to predict whether flights would depart on time. We balanced the classes, tuned the models, and compared their predictions.',
         tags: ['Classification', 'Data preprocessing', 'Class balancing', 'Model tuning'],
         status: 'Academic team project · Unpublished', contribution: 'Main coauthor',
     },
     {
-        id: 'circuit-sizing', group: 'research', title: 'Analog circuit sizing',
-        summary: 'Exploring analog circuit sizing through offline trajectory modeling with a Decision Transformer and DDPG-generated demonstrations in AnalogGym. I had a limited role in this collaborative investigation of transformer-based design automation.',
+        id: 'circuit-sizing', group: 'research', title: 'Analog Circuit Sizing using Decision Transformer',
+        summary: 'Our team explored whether a Decision Transformer could learn to size analog circuits by studying sequences of design decisions that a DDPG agent made in AnalogGym.',
         tags: ['Decision Transformer', 'DDPG', 'AnalogGym', 'Offline trajectory modeling'],
         status: 'Academic team project · Unpublished', contribution: 'Contributing coauthor · Limited role',
     },
     {
         id: 'tweetapp', group: 'software', title: 'TweetApp',
-        summary: 'A Twitter-style application for sharing posts and following a live feed. Built during full-stack engineering training, it connects a React interface and Redux state management with Kafka and WebSockets.',
+        summary: 'During full-stack training, I worked on an app for sharing posts. It used Kafka and WebSockets to update a live feed and Redux to manage state in React.',
         tags: ['Java / Spring Boot', 'React / Redux', 'Kafka', 'WebSockets', 'MySQL', 'AWS'],
         status: 'Full-stack engineering training',
+        links: [{ label: 'View code', href: 'https://github.com/abdussaboor98/tweet-app' }],
     },
     {
         id: 'healthcare-records', group: 'software', title: 'Healthcare Records',
-        summary: 'A training application for uploading patient and physician information and retrieving records by patient ID. It brings together a Spring Boot backend, an Angular interface, and a MySQL database.',
+        summary: 'Administrators could upload patient and physician details. Users could then look up records by patient ID through an Angular interface backed by Spring Boot and MySQL.',
         tags: ['Java', 'Spring Boot', 'Angular 8', 'MySQL', 'Full-stack development'],
         status: 'Training project',
     },
     {
         id: 'stock-market', group: 'software', title: 'Stock Market Charts',
-        summary: 'A portal for uploading daily stock prices from Excel and comparing companies or time periods. Built during training with a Java backend, an Angular interface, and persistent price data.',
+        summary: 'Administrators imported daily stock prices from Excel. Users could chart prices for two companies over the same period or compare one company’s prices across different periods.',
         tags: ['Java', 'Spring Boot', 'Angular 8', 'MySQL', 'Data import', 'Data comparison'],
         status: 'Training project',
+        links: [{ label: 'View code', href: 'https://github.com/abdussaboor98/StockView-StockMarketCharting' }],
     },
     {
         id: 'blockchain', group: 'software', title: 'Blockchain identity verification',
-        summary: 'An undergraduate prototype exploring identity checks for an immigration scenario using Ethereum records. The project connects a web interface with a Python gate-control interface; it was not an operational deployment.',
+        summary: 'For my undergraduate final project, I worked on a prototype for immigration identity checks using Ethereum. It included a web application and a Python interface for controlling a gate.',
         tags: ['Ethereum', 'Solidity', 'Python', 'HTML / CSS', 'JavaScript', 'DApp development'],
         status: 'Undergraduate final project',
+        links: [{ label: 'View code', href: 'https://github.com/abdussaboor98/criminal-loc-blockchain' }],
     },
 ];
 
@@ -124,7 +159,7 @@ export const education = [
     {
         degree: 'M.S. in Machine Learning', institution: 'American University of Sharjah',
         dates: 'Fall 2024–present', note: 'Expected graduation: Fall 2026',
-        description: 'My ongoing master’s thesis explores securing federated learning using machine learning and blockchain.',
+        description: 'For my thesis, I’m studying how machine learning and blockchain can help secure federated learning.',
     },
     {
         degree: 'B.E. in Information Technology', institution: 'Deccan College of Engineering & Technology, Osmania University',

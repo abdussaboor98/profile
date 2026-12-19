@@ -1,6 +1,6 @@
 ---
 name: Abdus Saboor — Person-First Portfolio
-description: A light React portfolio that introduces Abdus, his software foundation, and his applied machine learning work.
+description: A light React portfolio introducing Abdus, his software engineering experience, and his applied machine learning research.
 colors:
   paper: "#FAFCF9"
   sage: "#EFF5EC"
@@ -10,7 +10,7 @@ colors:
   forest: "#14532D"
   tag: "#E3EFDE"
   line: "#D4E1CF"
-  scrollbar: "#8CA585"
+  control-line: "#799471"
   white: "#FFFFFF"
 typography:
   display:
@@ -54,14 +54,14 @@ typography:
     lineHeight: 1.75
   utility:
     fontFamily: "Manrope Variable, sans-serif"
-    fontSize: "0.82rem"
+    fontSize: "0.85rem"
     fontWeight: 700
     lineHeight: 1.75
   label:
     fontFamily: "Manrope Variable, sans-serif"
-    fontSize: "0.73rem"
+    fontSize: "0.76rem"
     fontWeight: 600
-    lineHeight: 1.7
+    lineHeight: 1.6
 rounded:
   tag: "5px"
   menu: "6px"
@@ -117,7 +117,7 @@ components:
 
 **Creative North Star: "The Person-First Green Portfolio"**
 
-This is a light, approachable portfolio that introduces Abdus before asking the reader to scan his work. Soft white and sage fields keep the page calm, while forest green marks actions, active destinations, status, and the restrained frame around the portrait. The visual voice is carried by Manrope at different weights and sizes, so the page stays personal and practical without changing type families.
+This light portfolio introduces Abdus and gives his industry experience and applied research equal space. Soft white and sage fields keep the page calm. Forest green marks the original AS logo, actions, active destinations, and status. Manrope carries the typography throughout.
 
 The homepage uses explicit section names, a clean career timeline, and compact project panels. A sticky header, normal document scrolling, and short action paths keep contact easy to find. The supplied portrait and Jisr screenshot remain real portfolio assets with their provenance sidecars; the implementation does not introduce speculative visual assets or generated imagery.
 
@@ -126,7 +126,7 @@ The homepage uses explicit section names, a clean career timeline, and compact p
 - Soft white and sage surfaces with forest-green action signals.
 - Manrope Variable used consistently for greeting, headings, body copy, metadata, and controls.
 - Lightly bordered project panels and a vertical experience timeline support quick scanning.
-- One restrained portrait-frame pointer offset, inactive for touch and reduced motion.
+- The portrait is hidden pending a replacement. The layout reserves no space for it.
 
 ## Colors
 
@@ -148,7 +148,7 @@ The palette is quiet and green-led: paper carries the page, sage separates broad
 - **Ink** (`colors.ink`): Primary text and footer emphasis.
 - **Muted Sage** (`colors.muted`): Supporting copy, dates, captions, and metadata.
 - **Sage Rule** (`colors.line`): One-pixel panel borders, timeline rules, section rules, and education dividers.
-- **Scrollbar Sage** (`colors.scrollbar`): The browser scrollbar thumb against the paper surface.
+- **Control Sage** (`colors.control-line`) distinguishes the secondary button, menu toggle, and scrollbar thumb from the paper background.
 - **White** (`colors.white`): Text on the primary button and skip link.
 
 **The Green Signal Rule.** Use green for a reader action, active destination, status, focus ring, or the portrait frame; use sage and paper for broad fields.
@@ -172,19 +172,19 @@ The palette is quiet and green-led: paper carries the page, sage separates broad
 - **Body** (400, `16px`, 1.75): Default copy and longer experience descriptions.
 - **Navigation** (650, `0.82rem`, 1.75): Sticky header destinations on wide screens.
 - **Button** (700, `0.88rem`, 1.75): Hero actions; reduces to `0.82rem` at 640px.
-- **Utility** (700, `0.82rem`, 1.75): Project action links.
+- **Utility** (700, `0.85rem`, 1.75) applies to project action links.
 - **Project copy** (400, `0.94rem`, 1.8): Summaries; reduces to `0.9rem` at 640px.
-- **Label** (600, `0.73rem`, 1.7): Technology tags and compact metadata.
+- **Label** (600, `0.76rem`, 1.6) applies to technology tags. Project status uses `0.82rem` with a line height of 1.65.
 
 **The Single Voice Rule.** Keep Manrope throughout the surface; distinguish roles with the observed weight, size, line-height, and tracking values.
 
 ## Layout
 
-The page uses a centered frame of `min(1120px, calc(100% - 96px))`, giving 48px side gutters until the maximum width is reached. The sticky header has an 88px minimum height and a one-pixel bottom rule. The hero is a two-column grid with a flexible text column, a 230px portrait column, an 80px gap, and 90px/82px block padding. Section bands use 84px block padding.
+The page uses a centered frame of `min(1120px, calc(100% - 96px))`, giving 48px side gutters until the maximum width is reached. The sticky header has an 88px minimum height and a one-pixel bottom rule. The introduction uses a 1.05fr/1fr split with an 80px gap and 78px block padding. The left column places location and availability below the action buttons. The right column pairs the software engineering and applied research summaries with one sage rule between them. Section bands use 84px block padding.
 
-Experience uses a 226px date column, a flexible content column, and a 42px gap. Research and software work use two equal project columns with a 22px gap; education also uses two columns, with a 48px gap. Contact uses a 1.1fr/1fr split with a 70px gap. Project panels keep content aligned with flex-column footers so statuses and links settle at the bottom.
+Experience uses a 226px date column, a flexible content column, and a 42px gap. Research and software work use two equal project columns with a 22px gap. Full research titles wrap naturally. TACIT spans the first research row with the publication and authorship under the title. The Jisr thumbnail opens a captioned gallery with zoom, previous and next controls, and keyboard navigation. Education uses two columns with a 48px gap. Contact uses a 1.1fr/1fr split with a 70px gap.
 
-At 1100px the frame gutter becomes 32px and major gaps compress. At 900px the header becomes 76px, the menu button replaces the inline navigation, the portrait reduces to 172px by 203px, sections use 64px block padding, and contact becomes one column. At 640px the frame gutter becomes 20px, the hero and project/education grids become one column, sections use 48px block padding, the portrait becomes an 88px by 104px inline companion to its location caption, and the footer wraps.
+Breakpoints scale with the browser’s default text size. At 68.75em (normally 1100px) the frame gutter becomes 32px and major gaps compress. At 56.25em (900px) the header has a minimum height of 76px and switches to a menu button. The two summaries sit side by side below the greeting, sections use 64px block padding, and contact becomes one column. At 40em (640px) the frame gutter becomes 20px, the summaries and project/education grids become one column, sections use 48px block padding, and the footer wraps.
 
 ## Elevation & Depth
 
@@ -196,20 +196,21 @@ The system is flat and tonal. It defines no box shadows; hierarchy comes from pa
 
 Controls use gently rounded rectangles: buttons are 8px, the mobile menu is 6px, tags are 5px, and project panels are 12px. The portrait has a distinctive clipped silhouette with `90px 90px 16px 16px` corners on desktop and `40px 40px 8px 8px` on mobile. Timeline markers and the location marker are circular. Borders remain one pixel in the sage rule color.
 
-Focus-visible states use a 3px green outline with a 5px offset. The page keeps normal scrolling with `scroll-padding-top` for the sticky header, and project targets reserve the same 112px desktop / 96px mobile offset.
+Focus-visible states use a 3px green outline with a 5px offset. Set `scroll-padding-top` once on the document for both sections and project targets. Allow the header height plus 24px on desktop or 20px with the compact header.
 
 ## Components
 
 ### Buttons
 
 - **Shape:** Inline-flex controls with an 8px radius, 48px minimum height, and `12px 20px` padding.
-- **Primary:** Forest green background with white text and a 180ms ease-out background transition; hover uses deep forest.
-- **Secondary:** Paper background with a one-pixel sage border and forest-green text; hover fills with sage.
+- **Get in touch** comes first. It uses forest green with white text and a 180ms ease-out transition to deep forest on hover.
+- **View experience** leads to the most recent position. It uses forest-green text on paper with a one-pixel control border and a sage hover fill.
+- Project, contact, social, and footer links have a minimum height of 44px.
 - **Focus:** A 3px green outline with a 5px offset, shared by all focusable controls.
 
 ### Chips
 
-- **Style:** Technology and skill tags use pale green, deep-forest text, 5px corners, `4px 10px` padding, and compact 0.73rem Manrope.
+- Technology and skill tags use pale green, deep-forest text, 5px corners, `4px 10px` padding, and 0.76rem Manrope.
 - **State:** Tags are informational labels; there is no selected/unselected filter state.
 
 ### Cards / Containers
@@ -226,9 +227,9 @@ There are no form inputs in the shipped homepage. Contact is handled by ordinary
 
 ### Navigation
 
-The header is sticky, paper-backed, and ruled. The wordmark uses 1.2rem, 800-weight Manrope with a green period; desktop destinations use muted sage, 0.82rem, 650 weight, and a 26px gap. Hover and the current location use green with a two-pixel underline. Below 900px, a 44px minimum-height menu button opens a full-width paper navigation panel with a bottom rule; Escape, outside pointer input, and link activation close it.
+The sticky header uses a paper background and a bottom rule. The 46px AS logo links to About. A CSS mask displays the original SVG in forest green. Desktop destinations use muted sage, 0.82rem, 650 weight, and a 26px gap. Hover and the current location use green with a two-pixel underline. The compact menu opens below the header, uses two columns on short landscape screens, and scrolls within the available height. Escape, outside pointer input, moving focus outside the header, and link activation close it.
 
-### Portrait Frame
+### Optional Portrait Frame
 
 The supplied portrait is 204px by 240px on wide screens, with the clipped silhouette and a one-pixel green offset frame. On fine hover pointers, the frame follows the pointer by at most 5px per axis and returns on pointer leave. Touch pointers, coarse pointers, and reduced-motion preferences keep the frame static. The mobile portrait is 88px by 104px with the smaller clipped radius.
 

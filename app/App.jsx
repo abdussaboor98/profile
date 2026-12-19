@@ -19,24 +19,32 @@ function Header() {
 
     useEffect(() => {
         let frame;
+        const compact = window.matchMedia('(max-width: 56.25em)');
         const update = () => {
             cancelAnimationFrame(frame);
             frame = requestAnimationFrame(() => {
                 let current = 'about';
+                const headerBottom = header.current.getBoundingClientRect().bottom;
+                const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+                if (atEnd) current = 'contact';
                 for (const [id] of navigation) {
-                    if (document.getElementById(id)?.getBoundingClientRect().top <= 190) current = id;
+                    const top = document.getElementById(id).getBoundingClientRect().top;
+                    // On tall screens the last two anchors can share the same scroll position.
+                    if (atEnd && window.location.hash === `#${id}` && top >= headerBottom) current = id;
+                    if (!atEnd && top <= headerBottom + 100) current = id;
                 }
-                if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = 'contact';
                 setActive(current);
             });
         };
-        const resize = () => { if (window.innerWidth > 900) setOpen(false); update(); };
+        const resize = () => { if (!compact.matches) setOpen(false); update(); };
         window.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('hashchange', update);
         window.addEventListener('resize', resize);
         update();
         return () => {
             cancelAnimationFrame(frame);
             window.removeEventListener('scroll', update);
+            window.removeEventListener('hashchange', update);
             window.removeEventListener('resize', resize);
         };
     }, []);
@@ -49,15 +57,17 @@ function Header() {
         const outside = event => { if (!header.current?.contains(event.target)) setOpen(false); };
         document.addEventListener('keydown', escape);
         document.addEventListener('pointerdown', outside);
+        document.addEventListener('focusin', outside);
         return () => {
             document.removeEventListener('keydown', escape);
             document.removeEventListener('pointerdown', outside);
+            document.removeEventListener('focusin', outside);
         };
     }, [open]);
 
     return <header className="site-header" ref={header}>
         <div className="wrap header-inner">
-            <a className="wordmark" href="#about" onClick={() => setOpen(false)}>Abdus Saboor<span aria-hidden="true">.</span></a>
+            <a className="site-logo" href="#about" aria-label={`${profile.name} — Back to top`} onClick={() => setOpen(false)} />
             <button className="menu-toggle" ref={button} aria-expanded={open} aria-controls="navigation" onClick={() => setOpen(!open)}>
                 {open ? 'Close' : 'Menu'}
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d={open ? 'm6 6 12 12M6 18 18 6' : 'M4 7h16M4 12h16M4 17h16'} /></svg>
@@ -91,32 +101,111 @@ function Portrait() {
     };
     return <div className="portrait-block">
         <div className="portrait-frame" ref={portrait} onPointerMove={move} onPointerLeave={reset}>
-            <img src="/images/portrait.webp" alt="Abdus Saboor" width="320" height="377" fetchPriority="high" />
+            <img src={profile.portrait} alt={profile.name} width="320" height="377" fetchPriority="high" />
         </div>
-        <p className="portrait-caption"><span className="location-dot" aria-hidden="true" />{profile.location}</p>
     </div>;
 }
 
-function SectionHeading({ id, title, children }) {
-    return <div className="section-heading"><h2 id={id}>{title}</h2>{children && <p>{children}</p>}</div>;
+function ScreenshotGallery({ screens }) {
+    const dialog = useRef(null);
+    const trigger = useRef(null);
+    const [index, setIndex] = useState(null);
+    const [zoomed, setZoomed] = useState(false);
+    const screen = screens[index];
+
+    const move = step => {
+        setIndex(current => (current + step + screens.length) % screens.length);
+        setZoomed(false);
+    };
+    const navigate = event => {
+        if (event.altKey || event.metaKey || event.ctrlKey) return;
+        if (zoomed && event.target.classList.contains('gallery-stage')) return;
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+            event.preventDefault();
+            move(event.key === 'ArrowLeft' ? -1 : 1);
+        }
+    };
+
+    return <>
+        <button type="button" className="text-link gallery-trigger" ref={trigger} aria-haspopup="dialog"
+            onClick={() => {
+                setIndex(0);
+                dialog.current.showModal();
+            }}>
+            <img src={screens[0].src} alt="" width="1500" height="847" loading="lazy" />
+            <span>View {screens.length} screenshots</span>
+        </button>
+        <dialog className="screenshot-gallery" ref={dialog} aria-label="Jisr app screenshots"
+            onKeyDown={navigate}
+            onClick={event => { if (event.target === event.currentTarget) dialog.current.close(); }}
+            onClose={() => {
+                setIndex(null);
+                setZoomed(false);
+                trigger.current.focus({ preventScroll: true });
+            }}>
+            <div className="gallery-toolbar">
+                <strong>Jisr app</strong>
+                <div className="gallery-controls">
+                    <button type="button" aria-label="Previous screenshot" onClick={() => move(-1)}><Arrow /></button>
+                    <span>{index + 1} / {screens.length}</span>
+                    <button type="button" aria-label="Next screenshot" onClick={() => move(1)}><Arrow /></button>
+                </div>
+                <div className="gallery-tools">
+                    <button type="button" aria-label={zoomed ? 'Zoom out' : 'Zoom in'} onClick={() => setZoomed(!zoomed)}>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6M7 10h6" />
+                            {!zoomed && <path d="M10 7v6" />}
+                        </svg>
+                    </button>
+                    <button type="button" aria-label="Close gallery" onClick={() => dialog.current.close()}>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5" /></svg>
+                    </button>
+                </div>
+            </div>
+            {screen && <figure>
+                <div key={screen.src} className={zoomed ? 'gallery-stage zoomed' : 'gallery-stage'} tabIndex={zoomed ? 0 : undefined}>
+                    <img src={screen.src} alt={screen.alt} />
+                </div>
+                <figcaption aria-live="polite" aria-atomic="true">
+                    <strong>{screen.title}</strong>
+                    <p>{screen.caption}</p>
+                </figcaption>
+            </figure>}
+        </dialog>
+    </>;
 }
 
 function ProjectCard({ project }) {
-    return <article className="project-panel" id={`project-${project.id}`} tabIndex="-1" aria-labelledby={`title-${project.id}`}>
-        <h3 id={`title-${project.id}`}>{project.title}</h3>
-        <p className="project-summary">{project.summary}</p>
-        <Tags items={project.tags} />
+    const featured = project.id === 'tacit';
+    const status = <p className="project-status">
+        {project.status} {project.contribution && <span>{project.contribution}</span>}
+    </p>;
+
+    return <article className={featured ? 'project-panel featured' : 'project-panel'}
+        id={`project-${project.id}`} tabIndex="-1" aria-labelledby={`title-${project.id}`}>
+        <div>
+            <h3 id={`title-${project.id}`}>{project.title}</h3>
+            {featured && status}
+            <p className="project-summary">{project.summary}</p>
+        </div>
         <div className="project-footer">
-            <p className={project.id === 'tacit' ? 'project-status accepted' : 'project-status'}>{project.status}{project.contribution && <span>{project.contribution}</span>}</p>
-            {project.links?.map(link => <a className="text-link" href={link.href} key={link.href}>{link.label}<Arrow diagonal /></a>)}
+            <Tags items={project.tags} />
+            <div className="project-meta">
+                {!featured && status}
+                {(project.screenshots || project.links) && <div className="project-actions">
+                    {project.screenshots && <ScreenshotGallery screens={project.screenshots} />}
+                    {project.links?.map(link => <a className="text-link" href={link.href} key={link.href}
+                        aria-describedby={`title-${project.id}`}>{link.label}<Arrow diagonal /></a>)}
+                </div>}
+            </div>
         </div>
     </article>;
 }
 
-function ProjectSection({ group, title, description, shaded = false }) {
+function ProjectSection({ group, title, shaded = false }) {
     return <section id={group} className={`section ${shaded ? 'section-sage' : ''}`} aria-labelledby={`${group}-title`} tabIndex="-1">
         <div className="wrap">
-            <SectionHeading id={`${group}-title`} title={title}>{description}</SectionHeading>
+            <h2 className="section-heading" id={`${group}-title`}>{title}</h2>
             <div className="project-grid">{projects.filter(project => project.group === group).map(project => <ProjectCard key={project.id} project={project} />)}</div>
         </div>
     </section>;
@@ -132,19 +221,34 @@ export default function App() {
         <a className="skip-link" href="#main">Skip to content</a>
         <Header />
         <main id="main" tabIndex="-1">
-            <section id="about" className="hero wrap" aria-labelledby="intro-title" tabIndex="-1">
+            <section id="about" className={profile.portrait ? 'hero wrap with-portrait' : 'hero wrap'} aria-labelledby="intro-title" tabIndex="-1">
                 <div className="hero-copy">
-                    <h1 id="intro-title"><span>Hi, I’m</span> Abdus Saboor<span className="name-dot" aria-hidden="true">.</span></h1>
-                    <p className="hero-role">A full-stack foundation.<br /><strong>An applied machine learning focus.</strong></p>
-                    <p className="intro-text">{profile.introduction}</p>
-                    <div className="hero-actions"><a className="button button-primary" href="#research">Explore my projects<Arrow /></a><a className="button button-secondary" href="#contact">Get in touch</a></div>
-                    <p className="availability">{profile.availability}</p>
+                    <h1 id="intro-title"><span>Hi, I’m</span> {profile.name}<span className="name-dot" aria-hidden="true">.</span></h1>
+                    <p className="hero-role">I’m a <strong>software engineer</strong> completing a master’s in <strong>machine learning.</strong></p>
+                    <div className="hero-actions">
+                        <a className="button button-primary" href="#contact">Get in touch<Arrow /></a>
+                        <a className="button button-secondary" href="#experience">View experience</a>
+                    </div>
+                    <p className="availability">
+                        <span className="location-label"><span className="location-dot" aria-hidden="true" />{profile.location}</span>
+                        <span>{profile.availability}</span>
+                    </p>
                 </div>
-                <Portrait />
+                {profile.portrait && <Portrait />}
+                <div className="hero-overview">
+                    <div>
+                        <h2>Software engineering</h2>
+                        <p>{profile.industry}</p>
+                    </div>
+                    <div>
+                        <h2>Applied research</h2>
+                        <p>{profile.research}</p>
+                    </div>
+                </div>
             </section>
             <section id="experience" className="section section-sage" aria-labelledby="experience-title" tabIndex="-1">
                 <div className="wrap">
-                    <SectionHeading id="experience-title" title="Experience">From enterprise software to the university lab.</SectionHeading>
+                    <h2 className="section-heading" id="experience-title">Experience</h2>
                     <div className="timeline">{experience.map(job => <article className="experience-entry" key={job.organization}>
                         <p className="experience-dates">{job.dates}</p>
                         <div className="experience-body"><h3>{job.organization}</h3><p className="job-role">{job.role}</p><p className="job-context">{job.context}</p>
@@ -156,16 +260,33 @@ export default function App() {
                     </article>)}</div>
                 </div>
             </section>
-            <ProjectSection group="research" title="Research projects" description="Exploring machine learning through collaborative research and academic projects." />
-            <ProjectSection group="software" title="Software projects" description="Earlier projects that helped build my full-stack engineering foundation." shaded />
+            <ProjectSection group="research" title="Research projects" />
+            <ProjectSection group="software" title="Software projects" shaded />
             <section id="education" className="section" aria-labelledby="education-title" tabIndex="-1">
-                <div className="wrap"><SectionHeading id="education-title" title="Education" />
+                <div className="wrap">
+                    <h2 className="section-heading" id="education-title">Education</h2>
                     <div className="education-grid">{education.map(item => <article className="education-entry" key={item.degree}><h3>{item.degree}</h3><p className="institution">{item.institution}</p><p className="education-dates">{item.dates}</p>{item.note && <p className="graduation">{item.note}</p>}{item.description && <p>{item.description}</p>}</article>)}</div>
                 </div>
             </section>
             <section id="contact" className="section contact section-sage" aria-labelledby="contact-title" tabIndex="-1">
-                <div className="wrap contact-layout"><div><h2 id="contact-title">Let’s connect.</h2><p>I’d love to hear about opportunities where I can bring software engineering and applied ML together.</p><p>{profile.availability}</p></div>
-                    <div className="contact-links"><a className="email-link" href={`mailto:${profile.email}`}>{profile.email}<Arrow diagonal /></a><a className="phone-link" href="tel:+971529178807">{profile.phone}</a><ul className="social-links">{profile.links.map(link => <li key={link.label}><a href={link.href}>{link.label}<Arrow diagonal /></a></li>)}</ul></div>
+                <div className="wrap contact-layout">
+                    <div>
+                        <h2 id="contact-title">Let’s connect.</h2>
+                        <p>{profile.interests}</p>
+                        <p>{profile.availability}.</p>
+                    </div>
+                    <div className="contact-links">
+                        {profile.emails.map(email => <a key={email} className="email-link" href={`mailto:${email}`}>
+                            <span>{email}</span><Arrow diagonal />
+                        </a>)}
+                        <a className="phone-link" href={`tel:${profile.phone.replace(/\s/g, '')}`}>{profile.phone}</a>
+                        <ul className="social-links">{profile.links.map(link => <li key={link.label}>
+                            <a href={link.href} aria-label={link.label}>
+                                <span className="social-icon" aria-hidden="true" style={{ maskImage: `url(/icons/${link.icon}.svg)` }} />
+                                {link.label !== 'X' && link.label}
+                            </a>
+                        </li>)}</ul>
+                    </div>
                 </div>
             </section>
         </main>

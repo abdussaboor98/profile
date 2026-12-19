@@ -1,6 +1,6 @@
 # Abdus Saboor — Profile and Content Record
 
-Last reviewed: 2 October 2026. This is the factual reference for the portfolio redesign, aimed primarily at ML employers. It preserves historical content without treating every old claim as current.
+Profile reviewed on 2 October 2026. TACIT publication and portfolio positioning updated on 19 December 2026. This is the factual reference for the portfolio. It preserves historical content without treating every old claim as current.
 
 ## Evidence and Maintenance
 
@@ -15,9 +15,9 @@ Last reviewed: 2 October 2026. This is the factual reference for the portfolio r
 
 **Preferred public name:** Abdus Saboor. The existing website and several manuscripts use the fuller name Abdus Saboor Gaffari Mohammed.
 
-Abdus Saboor is pursuing a Master of Science in Machine Learning at the American University of Sharjah, having started in Fall 2024. Expected graduation is **Fall 2026**. Previously, he worked as a full-stack developer at Cognizant, leaving in July 2024 as a Senior Software Engineer. His master's work includes machine learning projects and TACIT, an accepted paper awaiting publication.
+Abdus Saboor is pursuing a Master of Science in Machine Learning at the American University of Sharjah, having started in Fall 2024. Expected graduation is **Fall 2026**. Previously, he worked as a full-stack developer at Cognizant, leaving in July 2024 as a Senior Software Engineer. His master's work includes machine learning projects and TACIT, a paper published in the ICCAI 2026 proceedings.
 
-The portfolio should foreground applied ML work and research, supported by prior full-stack industry experience. Public project presentation should start with summaries and approved links.
+Give professional software engineering experience and applied ML research equal prominence. Public project presentation should start with summaries and approved links.
 
 ## Experience
 
@@ -44,10 +44,10 @@ All seven documents name Abdus Saboor as an author. Collaborators are listed as 
 
 ### 1. TACIT: TCN and Conformer Integrated Two-Stream Model for Background Music Removal
 
-- **Status:** accepted at ICCAI 2026, awaiting publication, owner-confirmed. Abdus Saboor identifies himself as one of the main authors; specific implementation, experiment, and writing responsibilities remain to confirm.
+- **Status:** published in the ICCAI 2026 proceedings, confirmed by the owner on 19 December 2026. Abdus Saboor identifies himself as one of the main authors; specific implementation, experiment, and writing responsibilities remain to confirm.
 - **Summary:** a two-stream audio separation model combining a TCN and Conformer with learnable gating to suppress background music while retaining speech and environmental sounds. The manuscript describes a custom mixture dataset and comparative evaluation; these are team-reported findings.
 - **Collaborators:** Solomon Iyassu Ghebretatios, Latifa Alhosani, Imran Zualkernan.
-- **Manuscript metadata:** ICCAI 2026, April 24–27, 2026, Okinawa, Japan; DOI `10.1145/3821244.3821336`. The owner reports that the DOI currently returns 404. Neither the printed DOI nor conference date establishes publication; no live DOI verification was performed for this record.
+- **Publication record:** [ACM Digital Library](https://dl.acm.org/doi/10.1145/3821244.3821336). [Crossref](https://api.crossref.org/works/10.1145/3821244.3821336) lists TACIT in the proceedings of the 2026 12th International Conference on Computing and Artificial Intelligence, pp. 581–586.
 - **Code link printed in manuscript:** [tacit_bg_music_removal](https://github.com/abdussaboor98/tacit_bg_music_removal), not independently checked for availability.
 - **Source:** [TACIT manuscript](references/masters_works/accepted_to_be_published/TACIT_TCN_and_Conformer_Integrated_Background_Music_Generation.pdf). The filename says “Generation”; the internal title and task say “Removal.” Use the internal title.
 
@@ -178,7 +178,6 @@ Navigation: About, Journey, Projects, Skills, Key Highlights, Academics, Contact
 - Current ML skills and proficiency; project methods alone do not establish an endorsed skills list.
 - Preferred current contact channels and which historical phone, email, and social links should remain public.
 - How to display undergraduate college/university affiliation, and whether historical grades and school-level education belong on the redesigned site.
-- Future publication updates: change TACIT's status only with new evidence or explicit owner confirmation.
 
 ## Redesign Interview — Confirmed Updates, 2 October 2026
 
@@ -209,3 +208,20 @@ The owner explicitly approved the React implementation plan in this conversation
 - **Project presentation:** descriptive title, 25–45-word introduction, four to six evidence-supported technology/skill tags, context/status, and approved links where available. Tags indicate project context, not a new proficiency endorsement; circuit sizing retains its limited-contribution qualification.
 - **Identity:** light green-influenced palette with forest green, pale sage, soft white, and Manrope. Personal career story and the existing portrait; no new personal-interest claims.
 - **Implementation:** React/Vite under app/, data in app/portfolio.js, generated output in build/, legacy root index.html and dist/ retained. Former project URLs redirect to homepage entries. No deployment authorized in this milestone.
+
+## Owner updates, 19 December 2026
+
+The homepage should support applications for both engineering and research positions. Show experience in reverse chronological order, starting with the American University of Sharjah teaching assistantship. Keep the portrait hidden pending a new professional photo, position the location below the action buttons, and use the original AS logo.
+
+Use the full titles recorded above for all seven research works. Six were checked against the supplied title pages. The supplied folder did not contain the TinyML report, so its title comes from this record. Keep the current publication and contribution qualifications.
+
+The owner approved `gaffari98@gmail.com` as a second public address alongside `abdussaboor@gaffari.com`. Retain the three approved social links with icons. The five Jisr screenshot composites in `references/arsl_app/` are approved for a captioned gallery. Statistics visible in the screenshots describe the example session only.
+
+### Public project repositories verified on 19 December 2026
+
+The owner requested that GitHub links be omitted for Jisr, collaborative fault tolerance, flight delays, and analog circuit sizing. Keep the Jisr screenshot gallery. The following repository links were verified and approved for the homepage.
+
+- [TACIT](https://github.com/abdussaboor98/tacit_bg_music_removal) contains the paper’s model code.
+- [TweetApp](https://github.com/abdussaboor98/tweet-app), [Stock Market Charts](https://github.com/abdussaboor98/StockView-StockMarketCharting), and [blockchain identity verification](https://github.com/abdussaboor98/criminal-loc-blockchain) match the recorded software projects.
+
+No matching public repository was verified for TinyML, insurance fraud detection, or Healthcare Records.
