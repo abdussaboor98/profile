@@ -12,7 +12,6 @@ colors:
   line: "#D4E1CF"
   control-line: "#799471"
   on-green: "#FFFFFF"
-  gallery-stage: "#FFFFFF"
 typography:
   display:
     fontFamily: "Manrope Variable, sans-serif"
@@ -124,28 +123,27 @@ The homepage uses explicit section names, a clean career timeline, and compact p
 
 **Key Characteristics:**
 
-- Soft white and sage surfaces in light mode, with deep green surfaces and lighter green accents in dark mode.
+- Soft white and sage surfaces in light mode, with charcoal surfaces and lighter green accents in dark mode.
 - Manrope Variable used consistently for greeting, headings, body copy, metadata, and controls.
 - Lightly bordered project panels and a vertical experience timeline support quick scanning.
 - The portrait is hidden pending a replacement. The layout reserves no space for it.
 
 ## Colors
 
-The front matter records the light palette. Both themes use the same CSS variables in `src/styles/base.css`. The dark palette changes their values when the document has `data-theme="dark"`. The gallery frame changes with the theme and the screenshots retain their original colors.
+The front matter records the light palette. Both themes use the same CSS variables in `src/styles/base.css`. The dark palette changes their values when the document has `data-theme="dark"`. The Jisr images have transparent backgrounds so the gallery surface shows between the phones. Preserve the face blurs in the upload and glossary images, including the video thumbnails.
 
 | CSS variable | Light | Dark | Role |
 | --- | --- | --- | --- |
-| `--paper` | `#FAFCF9` | `#111915` | Page, header, project panels and browser theme color |
-| `--sage` | `#EFF5EC` | `#1A251E` | Experience, software projects, contact and control hover backgrounds |
-| `--ink` | `#202B23` | `#EDF4EC` | Primary text and footer emphasis |
-| `--muted` | `#526255` | `#B3C3B6` | Supporting copy, dates, captions and metadata |
+| `--paper` | `#FAFCF9` | `#181818` | Page, header, project panels and browser theme color |
+| `--sage` | `#EFF5EC` | `#202020` | Experience, software projects, contact, gallery stage and control hover backgrounds |
+| `--ink` | `#202B23` | `#EDEDED` | Primary text and footer emphasis |
+| `--muted` | `#526255` | `#BCBCBC` | Supporting copy, dates, captions and metadata |
 | `--green` | `#166534` | `#84D69B` | Actions, links, active navigation, status, focus rings and portrait frame |
 | `--forest` | `#14532D` | `#AFE9BC` | Hover accents, skip link background and tag text |
 | `--on-green` | `#FFFFFF` | `#102616` | Text on the primary button, skip link and text selection |
-| `--tag` | `#E3EFDE` | `#263D2C` | Tag background and tap highlight |
-| `--line` | `#D4E1CF` | `#35493B` | Panel borders, timeline and dividers |
-| `--control-line` | `#799471` | `#73967D` | Secondary button and menu borders, scrollbar thumb |
-| `--gallery-stage` | `#FFFFFF` | `#1A251E` | Background around gallery images |
+| `--tag` | `#E3EFDE` | `#2B2B2B` | Tag background and tap highlight |
+| `--line` | `#D4E1CF` | `#383838` | Panel borders, timeline and dividers |
+| `--control-line` | `#799471` | `#777777` | Secondary button and menu borders, scrollbar thumb |
 
 ## Typography
 
@@ -182,7 +180,9 @@ Breakpoints scale with the browser’s default text size. At 68.75em (normally 1
 
 ## Elevation & Depth
 
-The system is flat and tonal. It defines no box shadows; hierarchy comes from paper/sage fields, one-pixel sage rules, the timeline line, and the lightly bordered project panels. Hover changes color or background on controls, while focus uses a visible green outline.
+The page uses alternating backgrounds, one-pixel rules and lightly bordered project panels. Hover changes color or background on controls, while focus uses a visible green outline.
+
+Only the open screenshot gallery casts a shadow. The shadow is dark in light mode and light in both dark palettes. A 7px blur softens the page behind the dialog while the screenshot, caption and controls stay sharp.
 
 **The Layered Paper Rule.** Establish separation with paper, sage, borders, and alignment before introducing any shadow or decorative depth.
 
@@ -228,6 +228,8 @@ The sticky header uses a paper background and a bottom rule. The 46px AS logo li
 The 44 × 44px theme button sits to the right of Contact in the full header. It has a one-pixel control border and 6px corners. In the compact header it sits before Menu without a border. Its 22px moon offers dark mode and its sun offers light mode. The accessible name stays “Dark mode” and `aria-pressed` reflects whether dark mode is active. The button uses the standard focus ring and a sage hover background.
 
 The page follows the browser’s color scheme until the visitor chooses a theme. It saves that choice as `light` or `dark` under `portfolio-theme` in local storage and synchronizes open tabs. Clearing the saved choice restores automatic switching. If storage is unavailable, the choice lasts for the current page. The script in `index.html` sets the initial theme before React loads.
+
+In dark mode, holding the button or holding Space while it has focus for one second switches between charcoal and the original green palette. The green override applies only to the current page. Reloading or switching to light mode clears it. A long press in light mode does nothing.
 
 ### Optional Portrait Frame
 

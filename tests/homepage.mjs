@@ -138,7 +138,15 @@ export async function checkGallery(page) {
         if (index % 2) await button('Next screenshot').click();
         else if (index) await page.keyboard.press('ArrowRight');
         await gallery.locator(`.gallery-stage img[src="${item.src}"]`).waitFor({ timeout: 3000 });
-        await image.evaluate(img => img.decode());
+        const opacity = await image.evaluate(async img => {
+            await img.decode();
+            const { naturalWidth: width, naturalHeight: height } = img;
+            const ctx = new OffscreenCanvas(width, height).getContext('2d');
+            ctx.drawImage(img, 0, 0);
+            const alpha = (x, y) => ctx.getImageData(x, y, 1, 1).data[3];
+            return { background: alpha(0, 0), firstPhone: alpha(width / 8, height / 2) };
+        });
+        assert.deepEqual(opacity, { background: 0, firstPhone: 255 }, `Transparency for ${item.src}`);
         assert.equal(await image.getAttribute('alt'), item.alt);
         assert((await caption.innerText()).includes(item.caption), `Caption for ${item.src}`);
     }

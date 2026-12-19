@@ -43,7 +43,7 @@ export default function ScreenshotGallery({ title, screens }) {
                 aria-haspopup="dialog"
                 onClick={openGallery}
             >
-                <img src={screens[0].src} alt="" width="1500" height="847" loading="lazy" />
+                <img src={screens[0].src} alt="" width="1302" height="735" loading="lazy" />
                 <span>View {screens.length} screenshots</span>
             </button>
             <dialog

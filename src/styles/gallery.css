@@ -16,6 +16,11 @@ html:has(.screenshot-gallery[open]) {
   overflow: hidden;
 }
 
+/* The native modal stays sharp in the browser's top layer. */
+#root:has(.screenshot-gallery[open]) {
+  filter: blur(7px);
+}
+
 .screenshot-gallery {
   width: min(1120px, 100% - 32px);
   max-width: none;
@@ -26,11 +31,20 @@ html:has(.screenshot-gallery[open]) {
   background: var(--paper);
   border: none;
   border-radius: 12px;
+  box-shadow: 0 10px 36px rgb(0 0 0 / 32%);
   overscroll-behavior: contain;
+}
+
+:root[data-theme='dark'] .screenshot-gallery {
+  box-shadow: 0 6px 28px rgb(255 255 255 / 15%);
 }
 
 .screenshot-gallery::backdrop {
   background: rgb(12 25 17 / 78%);
+}
+
+:root[data-theme='dark']:not([data-palette='green']) .screenshot-gallery::backdrop {
+  background: rgb(0 0 0 / 74%);
 }
 
 .gallery-toolbar {
@@ -103,7 +117,7 @@ html:has(.screenshot-gallery[open]) {
 .gallery-stage {
   height: clamp(170px, min(54vw, 100dvh - 220px), 620px);
   padding: 14px;
-  background: var(--gallery-stage);
+  background: var(--sage);
 }
 
 .gallery-stage img {
