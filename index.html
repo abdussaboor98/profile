@@ -4,6 +4,21 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#FAFCF9" />
+        <script>
+            // Set the theme before the first paint, even when the app bundle is still loading.
+            {
+                let saved;
+                try {
+                    saved = localStorage.getItem('portfolio-theme');
+                } catch {
+                    // The browser can block access to site storage.
+                }
+                const dark = saved === 'dark' ||
+                    (saved !== 'light' && window.matchMedia?.('(prefers-color-scheme: dark)').matches);
+                document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+                if (dark) document.querySelector('meta[name="theme-color"]').content = '#111915';
+            }
+        </script>
         <meta name="description" content="Abdus Saboor’s software engineering work at Cognizant and machine learning research at the American University of Sharjah." />
         <meta property="og:title" content="Abdus Saboor — Software engineering &amp; machine learning" />
         <meta property="og:description" content="I built Java services for a US retailer at Cognizant. My research at the American University of Sharjah covers audio separation and security in federated learning." />

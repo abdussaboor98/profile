@@ -103,7 +103,7 @@ html:has(.screenshot-gallery[open]) {
 .gallery-stage {
   height: clamp(170px, min(54vw, 100dvh - 220px), 620px);
   padding: 14px;
-  background: white;
+  background: var(--gallery-stage);
 }
 
 .gallery-stage img {
