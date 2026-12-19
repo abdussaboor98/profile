@@ -215,6 +215,8 @@ The homepage should support applications for both engineering and research posit
 
 Use the full titles recorded above for all seven research works. Six were checked against the supplied title pages. The supplied folder did not contain the TinyML report, so its title comes from this record. Keep the current publication and contribution qualifications.
 
+The owner confirmed that the public thesis summary may mention securing federated learning in IoT systems using machine learning and blockchain.
+
 The owner approved `gaffari98@gmail.com` as a second public address alongside `abdussaboor@gaffari.com`. Retain the three approved social links with icons. The five Jisr screenshot composites in `references/arsl_app/` are approved for a captioned gallery. Statistics visible in the screenshots describe the example session only.
 
 ### Public project repositories verified on 19 December 2026

@@ -8,7 +8,7 @@ export const profile = {
     name: 'Abdus Saboor',
     portrait: null,
     industry: 'I spent over four years at Cognizant, advancing from trainee to Senior Software Engineer. I built Java services that processed millions of records for a US retailer.',
-    research: 'At the American University of Sharjah, I coauthored a paper on removing background music from audio. My thesis focuses on securing federated learning.',
+    research: 'At the American University of Sharjah, I’ve deepened my understanding of machine learning through coursework and collaborative projects. One of these led to a published paper I coauthored on background music removal using a TCN and a Conformer. My thesis explores how machine learning and blockchain can help secure federated learning in IoT systems.',
     location: 'Based in the UAE',
     availability: 'Available full-time after Fall 2026',
     interests: 'I’m interested in software engineering, ML engineering, and applied research roles in the UAE or remotely.',
