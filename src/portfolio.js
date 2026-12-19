@@ -206,7 +206,7 @@ export const education = [
         institution: 'American University of Sharjah',
         dates: 'Fall 2024–present',
         note: 'Expected graduation: Fall 2026',
-        description: 'For my thesis, I’m studying how machine learning and blockchain can help secure federated learning.',
+        description: 'For my thesis, I’m studying how machine learning and blockchain can help secure federated learning for IoT.',
     },
     {
         degree: 'B.E. in Information Technology',
