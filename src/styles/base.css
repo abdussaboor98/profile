@@ -1,7 +1,8 @@
 :root {
   font-family: 'Manrope Variable', sans-serif;
-  color: #202b23;
-  background: #fafcf9;
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--paper);
   font-synthesis: none;
   --paper: #fafcf9;
   --sage: #eff5ec;
@@ -9,12 +10,29 @@
   --muted: #526255;
   --green: #166534;
   --forest: #14532d;
+  --on-green: #fff;
   --tag: #e3efde;
   --line: #d4e1cf;
   --control-line: #799471;
+  --gallery-stage: #fff;
   --header-height: 88px;
   --offset-x: 0px;
   --offset-y: 0px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #111915;
+  --sage: #1a251e;
+  --ink: #edf4ec;
+  --muted: #b3c3b6;
+  --green: #84d69b;
+  --forest: #afe9bc;
+  --on-green: #102616;
+  --tag: #263d2c;
+  --line: #35493b;
+  --control-line: #73967d;
+  --gallery-stage: var(--sage);
 }
 
 * {
@@ -35,7 +53,7 @@ body {
 
 ::selection {
   background: var(--green);
-  color: #fff;
+  color: var(--on-green);
 }
 
 a {
@@ -49,7 +67,7 @@ a:hover {
 }
 
 button, a {
-  -webkit-tap-highlight-color: #e3efde;
+  -webkit-tap-highlight-color: var(--tag);
 }
 
 button {
@@ -137,17 +155,20 @@ h3 {
   font-size: 0.88rem;
   font-weight: 700;
   text-decoration: none;
+}
+
+.button:hover {
   transition: background-color 180ms ease-out;
 }
 
 .button-primary {
   background: var(--green);
-  color: white;
+  color: var(--on-green);
 }
 
 .button-primary:hover {
   background: var(--forest);
-  color: white;
+  color: var(--on-green);
 }
 
 .button-secondary {

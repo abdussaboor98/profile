@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { navigation, profile } from '../portfolio.js';
+import ThemeToggle from './ThemeToggle.jsx';
 
 function activeSection(headerBottom) {
     const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
@@ -26,7 +27,7 @@ export default function Header() {
     const header = useRef(null);
 
     useEffect(() => {
-        const compact = window.matchMedia('(max-width: 56.25em)');
+        const compact = window.matchMedia?.('(max-width: 56.25em)');
         let frame;
 
         function update() {
@@ -37,7 +38,7 @@ export default function Header() {
         }
 
         function resize() {
-            if (!compact.matches) setOpen(false);
+            if (!compact?.matches) setOpen(false);
             update();
         }
 
@@ -83,6 +84,21 @@ export default function Header() {
         document.getElementById(id).focus({ preventScroll: true });
     }
 
+    const links = (
+        <nav id="navigation" className={open ? 'navigation is-open' : 'navigation'} aria-label="Main navigation">
+            {navigation.map(({ id, label }) => (
+                <a
+                    key={id}
+                    href={`#${id}`}
+                    aria-current={active === id ? 'location' : undefined}
+                    onClick={() => selectSection(id)}
+                >
+                    {label}
+                </a>
+            ))}
+        </nav>
+    );
+
     return (
         <header className="site-header" ref={header}>
             <div className="wrap header-inner">
@@ -92,6 +108,9 @@ export default function Header() {
                     aria-label={`${profile.name} — Back to top`}
                     onClick={() => setOpen(false)}
                 />
+                {/* Keep Tab order aligned with the desktop row and the expanded mobile menu. */}
+                {!open && links}
+                <ThemeToggle />
                 <button
                     type="button"
                     className="menu-toggle"
@@ -105,18 +124,7 @@ export default function Header() {
                         <path d={open ? 'm6 6 12 12M6 18 18 6' : 'M4 7h16M4 12h16M4 17h16'} />
                     </svg>
                 </button>
-                <nav id="navigation" className={open ? 'navigation is-open' : 'navigation'} aria-label="Main navigation">
-                    {navigation.map(({ id, label }) => (
-                        <a
-                            key={id}
-                            href={`#${id}`}
-                            aria-current={active === id ? 'location' : undefined}
-                            onClick={() => selectSection(id)}
-                        >
-                            {label}
-                        </a>
-                    ))}
-                </nav>
+                {open && links}
             </div>
         </header>
     );

@@ -1,6 +1,6 @@
 ---
 name: Abdus Saboor — Person-First Portfolio
-description: A light React portfolio introducing Abdus, his software engineering experience, and his applied machine learning research.
+description: A React portfolio with light and dark themes introducing Abdus, his software engineering experience, and his applied machine learning research.
 colors:
   paper: "#FAFCF9"
   sage: "#EFF5EC"
@@ -11,7 +11,8 @@ colors:
   tag: "#E3EFDE"
   line: "#D4E1CF"
   control-line: "#799471"
-  white: "#FFFFFF"
+  on-green: "#FFFFFF"
+  gallery-stage: "#FFFFFF"
 typography:
   display:
     fontFamily: "Manrope Variable, sans-serif"
@@ -82,7 +83,7 @@ components:
     height: "88px"
   button-primary:
     backgroundColor: "{colors.green}"
-    textColor: "{colors.white}"
+    textColor: "{colors.on-green}"
     typography: "{typography.button}"
     rounded: "{rounded.button}"
     padding: "{spacing.control-y} {spacing.control-x}"
@@ -117,41 +118,34 @@ components:
 
 **Creative North Star: "The Person-First Green Portfolio"**
 
-This light portfolio introduces Abdus and gives his industry experience and applied research equal space. Soft white and sage fields keep the page calm. Forest green marks the original AS logo, actions, active destinations, and status. Manrope carries the typography throughout.
+This portfolio introduces Abdus and gives his industry experience and applied research equal space. Both themes use green for the original AS logo, actions, active destinations, and status. Manrope carries the typography throughout.
 
 The homepage uses explicit section names, a clean career timeline, and compact project panels. A sticky header, normal document scrolling, and short action paths keep contact easy to find. The supplied portrait and Jisr screenshot remain real portfolio assets with their provenance sidecars; the implementation does not introduce speculative visual assets or generated imagery.
 
 **Key Characteristics:**
 
-- Soft white and sage surfaces with forest-green action signals.
+- Soft white and sage surfaces in light mode, with deep green surfaces and lighter green accents in dark mode.
 - Manrope Variable used consistently for greeting, headings, body copy, metadata, and controls.
 - Lightly bordered project panels and a vertical experience timeline support quick scanning.
 - The portrait is hidden pending a replacement. The layout reserves no space for it.
 
 ## Colors
 
-The palette is quiet and green-led: paper carries the page, sage separates broad sections, ink and muted sage establish hierarchy, and forest greens handle interaction.
+The front matter records the light palette. Both themes use the same CSS variables in `src/styles/base.css`. The dark palette changes their values when the document has `data-theme="dark"`. The gallery frame changes with the theme and the screenshots retain their original colors.
 
-### Primary
-
-- **Forest Green** (`colors.green`): The main action, link, active-navigation, status, focus, and portrait-frame color.
-- **Deep Forest** (`colors.forest`): The darker companion used for hover states, skip-link treatment, and tag text.
-
-### Tertiary
-
-- **Pale Green** (`colors.tag`): The compact technology and skill tag surface.
-
-### Neutral
-
-- **Soft White** (`colors.paper`): The default page, header, button, and project-panel surface.
-- **Sage Field** (`colors.sage`): The experience, software-project, and contact section surface.
-- **Ink** (`colors.ink`): Primary text and footer emphasis.
-- **Muted Sage** (`colors.muted`): Supporting copy, dates, captions, and metadata.
-- **Sage Rule** (`colors.line`): One-pixel panel borders, timeline rules, section rules, and education dividers.
-- **Control Sage** (`colors.control-line`) distinguishes the secondary button, menu toggle, and scrollbar thumb from the paper background.
-- **White** (`colors.white`): Text on the primary button and skip link.
-
-**The Green Signal Rule.** Use green for a reader action, active destination, status, focus ring, or the portrait frame; use sage and paper for broad fields.
+| CSS variable | Light | Dark | Role |
+| --- | --- | --- | --- |
+| `--paper` | `#FAFCF9` | `#111915` | Page, header, project panels and browser theme color |
+| `--sage` | `#EFF5EC` | `#1A251E` | Experience, software projects, contact and control hover backgrounds |
+| `--ink` | `#202B23` | `#EDF4EC` | Primary text and footer emphasis |
+| `--muted` | `#526255` | `#B3C3B6` | Supporting copy, dates, captions and metadata |
+| `--green` | `#166534` | `#84D69B` | Actions, links, active navigation, status, focus rings and portrait frame |
+| `--forest` | `#14532D` | `#AFE9BC` | Hover accents, skip link background and tag text |
+| `--on-green` | `#FFFFFF` | `#102616` | Text on the primary button, skip link and text selection |
+| `--tag` | `#E3EFDE` | `#263D2C` | Tag background and tap highlight |
+| `--line` | `#D4E1CF` | `#35493B` | Panel borders, timeline and dividers |
+| `--control-line` | `#799471` | `#73967D` | Secondary button and menu borders, scrollbar thumb |
+| `--gallery-stage` | `#FFFFFF` | `#1A251E` | Background around gallery images |
 
 ## Typography
 
@@ -203,20 +197,20 @@ Focus-visible states use a 3px green outline with a 5px offset. Set `scroll-padd
 ### Buttons
 
 - **Shape:** Inline-flex controls with an 8px radius, 48px minimum height, and `12px 20px` padding.
-- **Get in touch** comes first. It uses forest green with white text and a 180ms ease-out transition to deep forest on hover.
-- **View experience** leads to the most recent position. It uses forest-green text on paper with a one-pixel control border and a sage hover fill.
+- **Get in touch** comes first. It pairs `--green` with `--on-green` text and transitions to `--forest` over 180ms on hover.
+- **View experience** leads to the most recent position. It uses green text on paper with a one-pixel control border and a sage hover fill.
 - Project, contact, social, and footer links have a minimum height of 44px.
 - **Focus:** A 3px green outline with a 5px offset, shared by all focusable controls.
 
 ### Chips
 
-- Technology and skill tags use pale green, deep-forest text, 5px corners, `4px 10px` padding, and 0.76rem Manrope.
+- Technology and skill tags use `--tag` with `--forest` text, 5px corners, `4px 10px` padding, and 0.76rem Manrope.
 - **State:** Tags are informational labels; there is no selected/unselected filter state.
 
 ### Cards / Containers
 
 - **Corner Style:** Project panels use 12px corners; education entries use a top rule without an enclosing card.
-- **Background:** Project panels sit on soft white, while broad experience/software/contact sections use sage.
+- Project panels use the paper background. Experience, software projects and contact use sage.
 - **Shadow Strategy:** No shadow at rest or on hover; tonal fields and borders provide depth.
 - **Border:** One-pixel sage border around project panels and one-pixel top rules on education entries.
 - **Internal Padding:** Project panels use 29px on wide screens, 24px at 900px, and 23px at 640px.
@@ -227,7 +221,13 @@ There are no form inputs in the shipped homepage. Contact is handled by ordinary
 
 ### Navigation
 
-The sticky header uses a paper background and a bottom rule. The 46px AS logo links to About. A CSS mask displays the original SVG in forest green. Desktop destinations use muted sage, 0.82rem, 650 weight, and a 26px gap. Hover and the current location use green with a two-pixel underline. The compact menu opens below the header, uses two columns on short landscape screens, and scrolls within the available height. Escape, outside pointer input, moving focus outside the header, and link activation close it.
+The sticky header uses a paper background and a bottom rule. The 46px AS logo links to About. A CSS mask displays the original SVG in the theme’s green accent. Desktop destinations use muted sage, 0.82rem, 650 weight, and a 26px gap. Hover and the current location use green with a two-pixel underline. The compact menu opens below the header, uses two columns on short landscape screens, and scrolls within the available height. Escape, outside pointer input, moving focus outside the header, and link activation close it.
+
+### Theme toggle
+
+The 44 × 44px theme button sits to the right of Contact in the full header. It has a one-pixel control border and 6px corners. In the compact header it sits before Menu without a border. Its 22px moon offers dark mode and its sun offers light mode. The accessible name stays “Dark mode” and `aria-pressed` reflects whether dark mode is active. The button uses the standard focus ring and a sage hover background.
+
+The page follows the browser’s color scheme until the visitor chooses a theme. It saves that choice as `light` or `dark` under `portfolio-theme` in local storage and synchronizes open tabs. Clearing the saved choice restores automatic switching. If storage is unavailable, the choice lasts for the current page. The script in `index.html` sets the initial theme before React loads.
 
 ### Optional Portrait Frame
 

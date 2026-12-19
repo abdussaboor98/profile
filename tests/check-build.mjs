@@ -6,6 +6,7 @@ import { serveBuild, monitorPage } from './browser.mjs';
 import { checkHomepage, checkGallery } from './homepage.mjs';
 import { checkNavigation } from './navigation.mjs';
 import { checkResponsiveLayout } from './layout.mjs';
+import { checkTheme } from './theme.mjs';
 
 const root = resolve('build');
 await checkOutput(root);
@@ -29,9 +30,10 @@ try {
     await checkGallery(page);
     await checkNavigation(page);
     await checkResponsiveLayout(page);
+    await checkTheme(page);
     assert.deepEqual(errors, [], 'Browser errors');
     await context.close();
-    console.log('PASS: public files, portfolio content, links, career progression, gallery, redirects, legacy bookmarks, keyboard navigation and responsive layouts.');
+    console.log('PASS: public files, portfolio content, links, career progression, gallery, redirects, legacy bookmarks, keyboard navigation, responsive layouts and themes.');
 } finally {
     await browser?.close();
     await server.close();
