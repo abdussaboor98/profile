@@ -51,7 +51,7 @@ All seven documents name Abdus Saboor as an author. Collaborators are listed as 
 - **Code link printed in manuscript:** [tacit_bg_music_removal](https://github.com/abdussaboor98/tacit_bg_music_removal), not independently checked for availability.
 - **Source:** [TACIT manuscript](references/masters_works/accepted_to_be_published/TACIT_TCN_and_Conformer_Integrated_Background_Music_Generation.pdf). The filename says “Generation”; the internal title and task say “Removal.” Use the internal title.
 
-### 2. Target-Speaker Keyword Spotting Under Overlapping Speech for TinyML Devices: Milestone #4 Report
+### 2. Target-Speaker Keyword Spotting Under Overlapping Speech for TinyML Devices
 
 - **Status:** unpublished final project report.
 - **Summary:** speaker-conditioned keyword detection under overlapping speech, distinguishing whether the enrolled speaker said “yes.” The report describes local microphone processing and inference on an Arduino Nano 33 BLE Sense under memory and latency constraints.
